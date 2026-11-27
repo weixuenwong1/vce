@@ -4,6 +4,7 @@ import './App.css'
 import Navbar from './components/Navbar'
 import PageMetadata from './components/PageMetadata'
 import Footer from './components/Footer'
+import CookieConsent from './components/CookieConsent'
 import ScrollToTop from './components/ScrollToTop'
 import ProtectedRoute from './components/ProtectedRoute'
 import { ToastContainer } from 'react-toastify'
@@ -100,6 +101,7 @@ export default function App() {
       </main>
 
       {!noFooter && <Footer />}
+      <CookieConsent />
     </div>
   );
 }

@@ -90,3 +90,15 @@
     }
   }
 }
+.footer-preferences {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ccc;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible { text-decoration: underline; }
+}

@@ -28,6 +28,7 @@ const PrivacyPolicy = () => (
       <ul>
         <li>Cookies for login and session management</li>
         <li>IP address and browser/device information (for analytics and security)</li>
+        <li>Advertising attribution and purchase data when optional measurement is allowed</li>
       </ul>
 
       <h2>3. User-Submitted Content</h2>
@@ -47,6 +48,12 @@ const PrivacyPolicy = () => (
         Chuba.io does not use cookies for authentication. However, your browser may store small essential cookies required for basic site functionality, such as remembering display preferences or enabling secure connections. You can manage cookies through your browser settings.     
       </p>
 
+      <p>
+        Google Ads measurement stays off unless you allow it. If you allow it, Google may use
+        cookies or similar technologies to attribute a Chuba purchase to an advertisement.
+        You can change your choice using Measurement preferences in the footer.
+      </p>
+
       <h2>6. Data Storage and Security</h2>
       <p>
         All user data is stored securely using industry-standard encryption and security measures. We take appropriate precautions to protect data from unauthorized access or loss.
@@ -54,7 +61,9 @@ const PrivacyPolicy = () => (
 
       <h2>7. Third-Party Sharing</h2>
       <p>
-        Chuba.io does not share your personal information with third parties. Your data is only used internally for educational and operational purposes.
+        Chuba uses Stripe to process payments and subscriptions. If optional advertising
+        measurement is allowed, Google receives conversion and device information to measure
+        advertising results.
       </p>
 
       <h2>8. Your Rights</h2>
