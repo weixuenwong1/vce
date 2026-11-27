@@ -63,7 +63,7 @@ const plans = [
     features: [
       'All Self Study resources for your enrolled subject',
       'Unlimited support between lessons',
-      'Live tutoring in small groups',
+      'Live small-group tutoring led by tutors who achieved a raw study score of 50',
       'SAC preparation and exam revision sessions',
     ],
     cta: 'Ask about tutoring',

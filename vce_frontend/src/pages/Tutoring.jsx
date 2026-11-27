@@ -24,7 +24,7 @@ const studentResults = [
     quote: 'Chuba and Wayne were honestly a massive help throughout Year 12. He explained difficult concepts in a way that was much easier to understand than what I was used to in class. The lessons were always really helpful, especially leading up to SACs. Would definitely recommend!',
   },
   {
-    name: 'X. W',
+    name: 'Wei',
     scores: [
       { score: '50', subject: 'Physics' },
       { score: '47', subject: 'Chemistry' },
