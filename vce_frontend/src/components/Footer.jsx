@@ -1,10 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Footer.scss';
-import {
-  GOOGLE_ADS_PREFERENCES_EVENT,
-  googleAdsIsConfigured,
-} from '../utils/googleAds';
 
 const Footer = () => {
   return (
@@ -58,17 +54,6 @@ const Footer = () => {
           <ul>
             <li><Link to="/privacy-policy">Privacy Policy</Link></li>
             <li><Link to="/terms-of-service">Terms of Service</Link></li>
-            {googleAdsIsConfigured && (
-              <li>
-                <button
-                  className="footer-preferences"
-                  type="button"
-                  onClick={() => window.dispatchEvent(new Event(GOOGLE_ADS_PREFERENCES_EVENT))}
-                >
-                  Measurement preferences
-                </button>
-              </li>
-            )}
           </ul>
         </div>
       </div>

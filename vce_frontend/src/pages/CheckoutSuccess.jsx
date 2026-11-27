@@ -2,10 +2,6 @@ import { useEffect, useState } from 'react';
 import { Check, Clock3 } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import AxiosInstance from '../utils/AxiosInstance';
-import {
-  GOOGLE_ADS_CONSENT_EVENT,
-  trackGoogleAdsPurchase,
-} from '../utils/googleAds';
 import '../styles/CheckoutSuccess.scss';
 
 const referralsEnabled = import.meta.env.VITE_REFERRALS_ENABLED === 'true';
@@ -28,14 +24,6 @@ const CheckoutSuccess = () => {
       .then(({ data }) => setResult(data))
       .catch(() => setResult({ status: 'error' }));
   }, [searchParams]);
-
-  useEffect(() => {
-    if (!result.conversion) return undefined;
-    const sendPurchase = () => trackGoogleAdsPurchase(result.conversion);
-    sendPurchase();
-    window.addEventListener(GOOGLE_ADS_CONSENT_EVENT, sendPurchase);
-    return () => window.removeEventListener(GOOGLE_ADS_CONSENT_EVENT, sendPurchase);
-  }, [result.conversion]);
 
   const isActive = result.status === 'active';
   const isProcessing = result.status === 'processing' || result.status === 'loading';
