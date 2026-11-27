@@ -2,6 +2,8 @@ import {
   ArrowRight,
   BookOpenCheck,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   PenLine,
   Quote,
@@ -58,11 +60,25 @@ const AnimatedCounter = ({ value }) => {
 };
 
 const Home = () => {
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const reviewCount = resourceReviews.length;
+  const stepReview = (direction) => {
+    setReviewIndex((index) => (index + direction + reviewCount) % reviewCount);
+  };
+
   const [impactStats, setImpactStats] = useState({
     questions_attempted: 10000,
     summaries_opened: 1500,
     practice_sacs_attempted: 1000,
   });
+
+  useEffect(() => {
+    if (window.location.hash !== '#student-reviews') return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('student-reviews')?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -211,11 +227,11 @@ const Home = () => {
         </Link>
       </section>
 
-      <section className="home-reviews" aria-labelledby="home-reviews-title">
+      <section id="student-reviews" className="home-reviews" aria-labelledby="home-reviews-title">
         <div className="home-reviews__header">
           <div>
             <span className="section-kicker">Student reviews</span>
-            <h2 id="home-reviews-title">Built for the way VCE students actually study.</h2>
+            <h2 id="home-reviews-title">Built to help VCE students</h2>
           </div>
           <p>
             Thousands of students use Chuba to revise difficult topics, practise exam-style questions
@@ -223,20 +239,47 @@ const Home = () => {
           </p>
         </div>
 
-        <div className="home-reviews__grid">
-          {resourceReviews.map((review) => (
-            <figure
-              className={`home-review${review.featured ? ' home-review--featured' : ''}`}
-              key={review.name}
-            >
-              <Quote size={25} aria-hidden="true" />
-              <blockquote>{review.quote}</blockquote>
-              <figcaption>
-                <strong>{review.name}</strong>
-                <span>Chuba student</span>
-              </figcaption>
-            </figure>
-          ))}
+        <div
+          className="home-reviews__carousel"
+          role="group"
+          aria-label="Student review carousel"
+          onKeyDown={(event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            stepReview(event.key === 'ArrowLeft' ? -1 : 1);
+          }}
+        >
+          <button
+            type="button"
+            className="home-reviews__arrow"
+            aria-label="Previous review"
+            title="Previous review"
+            onClick={() => stepReview(-1)}
+          >
+            <ChevronLeft aria-hidden="true" />
+          </button>
+          <div className="home-reviews__deck" aria-live="polite">
+            {resourceReviews.map((review, index) => (
+              <figure className="home-review" key={review.name} aria-hidden={index !== reviewIndex}>
+                <Quote size={25} aria-hidden="true" />
+                <blockquote>{review.quote}</blockquote>
+                <figcaption>
+                  <strong>{review.name}</strong>
+                  <span>Chuba student</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="home-reviews__arrow"
+            aria-label="Next review"
+            title="Next review"
+            onClick={() => stepReview(1)}
+          >
+            <ChevronRight aria-hidden="true" />
+          </button>
+          <p className="home-reviews__position" aria-hidden="true">{reviewIndex + 1} / {reviewCount}</p>
         </div>
       </section>
 
